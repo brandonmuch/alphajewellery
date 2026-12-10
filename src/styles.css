@@ -69,7 +69,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 .hero-description { max-width: 310px; margin: 29px 0 28px; color: #fff; font-size: 12px; line-height: 1.9; }
 .hero-index { position: absolute; bottom: 31px; right: 5.2vw; color: #fff; font-size: 8px; letter-spacing: .17em; }
 .intro-strip { min-height: 104px; padding: 20px 8vw; display: flex; align-items: center; justify-content: center; gap: 22px; border-bottom: 1px solid var(--line); }
-.intro-mark { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-family: var(--display); font-size: 24px; }
 .intro-strip p { margin: 0; font-family: var(--display); font-size: clamp(23px,3vw,34px); font-weight: 400; }
 .intro-strip p strong { font-weight: 600; }
 .intro-side { margin-left: 36px; color: var(--muted); font-size: 8px; letter-spacing: .14em; }
@@ -185,7 +184,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 .about-copy > p:last-child { max-width: 390px; margin: 28px 0 0; color: #656159; font-size: 11px; line-height: 1.9; }
 .about-image { height: min(600px,52vw); overflow: hidden; background: #f4f0e6; }
 .about-image img { width: 100%; height: 100%; object-fit: cover; }
-.about-statement { padding-top: 65px; padding-bottom: 65px; display: grid; grid-template-columns: 50px 1fr .8fr; gap: 30px; align-items: center; background: #f8f6f1; }
+.about-statement { padding-top: 65px; padding-bottom: 65px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; background: #f8f6f1; }
 .about-statement .eyebrow { margin-bottom: 10px; }
 .about-statement h2 { margin: 0; font-family: var(--display); font-size: clamp(43px,5vw,68px); font-weight: 400; line-height: .9; }
 .about-statement > p { max-width: 320px; margin: 0; color: #635f58; font-size: 10px; line-height: 1.9; }
@@ -246,8 +245,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
   .hero-description { max-width: 260px; font-size: 11px; }
   .hero-index { right: 6%; bottom: 22px; font-size: 7px; }
   .intro-strip { min-height: 86px; padding: 16px 6%; gap: 12px; }
-  .intro-mark { width: 32px; height: 32px; font-size: 20px; flex: 0 0 auto; }
-  .intro-strip p { font-size: clamp(20px,5vw,26px); }
+    .intro-strip p { font-size: clamp(20px,5vw,26px); }
   .intro-side { display: none; }
   .categories-section { padding-top: 72px; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 23px; }
@@ -304,7 +302,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
   .about-hero { padding: 60px 6% 55px; grid-template-columns: 1fr; gap: 30px; }
   .about-copy h1 { font-size: 83px; }
   .about-image { height: 440px; }
-  .about-statement { padding-top: 36px; padding-bottom: 36px; grid-template-columns: 35px 1fr; gap: 18px; }
+.about-statement { padding-top: 36px; padding-bottom: 36px; grid-template-columns: 1fr; gap: 18px; }
   .about-statement > p { grid-column: 2; }
   .about-statement h2 { font-size: 48px; }
   .about-banner { min-height: 390px; }
@@ -368,7 +366,6 @@ h1, h2, h3, .hero-copy h1, .section-heading h2, .shop-hero h1,
 .topbar-message { color: #fff !important; }
 .hero-copy .eyebrow { color: #fff !important; }
 .product-price, .detail-price, .contact-option small { color: inherit !important; }
-.intro-mark { color: #090909; font-family: "Manrope", Arial, sans-serif; font-size: 17px; font-weight: 700; }
 .category-copy small { color: #fff; }
 .contact-option em { color: inherit; font-style: normal; }
 .eyebrow { font-family: "Manrope", Arial, sans-serif; }
