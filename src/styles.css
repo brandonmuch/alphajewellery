@@ -1,22 +1,22 @@
 :root {
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Manrope", Arial, sans-serif;
   color: #111;
   background: #fff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --black: #090909;
   --white: #fff;
-  --gold: #87642f;
-  --gold-light: #d7bd83;
-  --gold-pale: #f3eee3;
+  --gold: #b28a3b;
+  --gold-light: #d6b96f;
+  --gold-pale: #f5f0e4;
   --line: #e8e6e1;
   --muted: #77736c;
-  --display: "Cormorant Garamond", Georgia, serif;
+  --display: "Manrope", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: #fff; }
 body { margin: 0; min-width: 320px; background: #fff; color: #111; }
-body, button, input, textarea { font-family: "DM Sans", Arial, sans-serif; }
+body, button, input, textarea { font-family: "Manrope", Arial, sans-serif; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; }
 a { color: inherit; text-decoration: none; }
@@ -331,4 +331,118 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* DCO-aligned interaction patterns and Alpha's monochrome typography system. */
+:root {
+  font-family: "Manrope", Arial, sans-serif;
+  --display: "Manrope", Arial, sans-serif;
+  --gold: #b28a3b;
+  --gold-light: #d6b96f;
+  --gold-pale: #f5f0e4;
+}
+body, button, input, textarea, select {
+  font-family: "Manrope", Arial, sans-serif;
+}
+h1, h2, h3, .hero-copy h1, .section-heading h2, .shop-hero h1,
+.product-detail-copy h1, .editorial-copy h2, .campaign-copy h2,
+.social-feature h2, .about-copy h1, .about-statement h2,
+.contact-editorial h2, .footer-note h2, .empty-state h2, .not-found h1 {
+  font-family: "Manrope", Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+.hero-copy h1 em,
+.section-heading h2 span,
+.shop-hero h1 span,
+.product-detail-copy h1 span,
+.not-found h1 span,
+.editorial-copy h2 em,
+.campaign-copy h2 em,
+.social-feature h2 em,
+.about-copy h1 em,
+.about-statement h2 em,
+.contact-editorial h2 em,
+.footer-note h2 em,
+.about-banner h2 em {
+  color: inherit !important;
+  font-style: normal !important;
+}
+.topbar-message { color: #fff !important; }
+.hero-copy .eyebrow { color: #fff !important; }
+.product-price, .detail-price, .contact-option small { color: inherit !important; }
+.intro-mark { color: #090909; font-family: "Manrope", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+.category-copy small { color: #fff; }
+.contact-option em { color: inherit; font-style: normal; }
+.eyebrow { font-family: "Manrope", Arial, sans-serif; }
+.button-gold { color: #090909; }
+.icon-button {
+  width: 36px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: #090909;
+  cursor: pointer;
+}
+.icon-button:hover { color: var(--gold); }
+.search-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  padding: 10vh 20px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: rgba(0,0,0,.48);
+}
+.search-panel {
+  width: min(620px,100%);
+  padding: 28px;
+  background: #fff;
+  color: #090909;
+  box-shadow: 0 25px 90px rgba(0,0,0,.2);
+}
+.search-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.search-panel input {
+  width: 100%;
+  height: 52px;
+  margin-top: 16px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid #111;
+  border-radius: 0;
+  outline: 0;
+  color: #090909;
+  background: transparent;
+  font-size: 13px;
+}
+.search-panel input:focus { border-bottom-color: var(--gold); }
+.search-results { padding-top: 12px; }
+.search-results a {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 3px;
+  border-bottom: 1px solid var(--line);
+  color: #090909;
+  font-size: 11px;
+}
+.search-results a span:last-child { opacity: .62; }
+.search-results p { color: #090909; opacity: .68; font-size: 11px; }
+@media (max-width: 760px) {
+  .header-actions { gap: 7px; }
+  .icon-button { width: 34px; }
+  .search-backdrop { padding: 8vh 14px 14px; }
+  .search-panel { padding: 22px; }
 }

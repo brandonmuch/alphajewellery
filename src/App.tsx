@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
+import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import type { Variants } from "motion/react";
 import { alphaLogo, categoryTiles, editorialMacro, editorialSilver, editorialStillLife, heroImage, occasionBanner, pieces, seasonalBanner } from "./catalog";
 import type { Piece } from "./catalog";
 
@@ -55,11 +57,26 @@ function SocialMark({ type }: { type: "instagram" | "facebook" }) {
     : <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M13.3 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.2v3h2.7v8h3.4Z"/></svg>;
 }
 
+function SearchMark({ close = false }: { close?: boolean }) {
+  return close
+    ? <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    : <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="6.7" /><path d="m16 16 4.2 4.2" /></svg>;
+}
+
 function Header() {
   const { saved } = useEnquiry();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const location = useLocation();
-  useEffect(() => { setMenuOpen(false); }, [location.pathname]);
+  const results = useMemo(() => pieces.filter((piece) =>
+    (piece.name + " " + piece.category + " " + piece.description).toLowerCase().includes(search.trim().toLowerCase())
+  ).slice(0, 6), [search]);
+  useEffect(() => {
+    setMenuOpen(false);
+    setSearchOpen(false);
+    setSearch("");
+  }, [location.pathname]);
 
   return (
     <>
@@ -81,6 +98,7 @@ function Header() {
           <div className="mobile-social"><a href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram</a><a href={FACEBOOK} target="_blank" rel="noreferrer">Facebook</a></div>
         </nav>
         <div className="header-actions">
+          <button className="icon-button" type="button" aria-label="Search jewellery" onClick={() => setSearchOpen(true)}><SearchMark /></button>
           <Link to="/enquiry-list" className="saved-link" aria-label={`Saved pieces, ${saved.length} items`}>
             <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20.5 8.8c0 5.2-8.5 10-8.5 10s-8.5-4.8-8.5-10A4.5 4.5 0 0 1 12 6.2a4.5 4.5 0 0 1 8.5 2.6Z"/></svg>
             <span>Enquiry list ({saved.length})</span>
@@ -90,13 +108,29 @@ function Header() {
           </button>
         </div>
       </header>
+      <AnimatePresence>
+        {searchOpen && (
+          <motion.div className="search-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setSearchOpen(false); }}>
+            <motion.section className="search-panel" initial={{ y: -16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -10, opacity: 0 }} role="dialog" aria-modal="true" aria-label="Search the jewellery collection">
+              <div className="search-heading"><span>Search the collection</span><button className="icon-button" type="button" onClick={() => setSearchOpen(false)} aria-label="Close search"><SearchMark close /></button></div>
+              <input autoFocus value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search earrings, rings, necklaces..." />
+              <div className="search-results" aria-live="polite">
+                {search.trim() && results.map((piece) => <Link key={piece.slug} to={"/product/" + piece.slug} onClick={() => setSearchOpen(false)}><span>{piece.name}</span><span>{piece.category}</span></Link>)}
+                {search.trim() && results.length === 0 && <p>No matching pieces. Try another search.</p>}
+                {!search.trim() && <p>Try searching for earrings, gold, rings or necklaces.</p>}
+              </div>
+            </motion.section>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
 
 function ProductCard({ piece, index = 0 }: { piece: Piece; index?: number }) {
   return (
-    <article className="product-card" style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}>
+    <motion.article className="product-card" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.44, delay: Math.min(index % 4, 3) * 0.05, ease: "easeOut" }}>
       <Link className="product-image" to={`/product/${piece.slug}`} aria-label={`View ${piece.name}`}>
         <img src={piece.image} alt={piece.name} loading={index < 4 ? "eager" : "lazy"} decoding="async" />
         {piece.new && <span className="product-tag">New edit</span>}
@@ -106,7 +140,7 @@ function ProductCard({ piece, index = 0 }: { piece: Piece; index?: number }) {
         <div><p className="product-category">{piece.category}</p><h3><Link to={`/product/${piece.slug}`}>{piece.name}</Link></h3></div>
         <span className="product-price">Enquire</span>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
@@ -306,19 +340,18 @@ function Footer() {
   );
 }
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); }, [pathname]);
-  return null;
-}
+const pageMotion: Variants = {
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.38, ease: "easeOut" } },
+  exit: { opacity: 0, y: -7, transition: { duration: 0.16, ease: "easeOut" } },
+};
 
-export default function App() {
+function RoutedPages() {
+  const location = useLocation();
   return (
-    <BrowserRouter>
-      <EnquiryProvider>
-        <ScrollToTop />
-        <Header />
-        <Routes>
+    <AnimatePresence mode="wait">
+      <motion.div key={location.pathname} initial="initial" animate="animate" exit="exit" variants={pageMotion}>
+        <Routes location={location}>
           <Route path="/" element={<HomePage />} />
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/shop/:category" element={<ShopPage />} />
@@ -329,8 +362,28 @@ export default function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
-        <Footer />
-      </EnquiryProvider>
-    </BrowserRouter>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); }, [pathname]);
+  return null;
+}
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <EnquiryProvider>
+          <ScrollToTop />
+          <Header />
+          <RoutedPages />
+          <Footer />
+        </EnquiryProvider>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
