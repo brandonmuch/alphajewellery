@@ -256,7 +256,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
   .category-copy { left: 12px; right: 38px; bottom: 15px; }
   .category-copy small { font-size: 6px; }
   .category-copy strong { font-size: clamp(21px,6vw,30px); }
-  .category-arrow { right: 9px; bottom: 14px; width: 27px; height: 27px; }
   .featured-section { padding-top: 76px; padding-bottom: 75px; }
   .product-grid { gap: 27px 11px; }
   .product-image { aspect-ratio: .88; }
