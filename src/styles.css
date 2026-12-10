@@ -38,8 +38,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 .main-nav > a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 5px; height: 1px; background: var(--gold); transition: right .24s ease; }
 .main-nav > a:hover::after, .main-nav > a.active::after { right: 0; }
 .header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
-.saved-link { display: inline-flex; align-items: center; gap: 8px; font-size: 9px; white-space: nowrap; }
-.saved-link svg { color: var(--gold); }
+.bag-link { width: 32px; height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 10px; white-space: nowrap; }
+.bag-link svg { width: 19px; height: 19px; color: var(--gold); }
+.bag-link span { min-width: 14px; font-size: 9px; text-align: center; }
 .menu-toggle { display: none; width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer; }
 .menu-toggle span { display: block; width: 21px; height: 1px; margin: 5px auto; background: #111; }
 .mobile-social { display: none; }
