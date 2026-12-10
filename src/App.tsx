@@ -47,10 +47,6 @@ function useEnquiry() {
   return value;
 }
 
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{diagonal ? <><path d="M7 17 17 7M7 7h10v10" /></> : <><path d="M4 12h15M13 5l7 7-7 7" /></>}</svg>;
-}
-
 function SocialMark({ type }: { type: "instagram" | "facebook" }) {
   return type === "instagram"
     ? <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg>
@@ -134,7 +130,7 @@ function ProductCard({ piece, index = 0 }: { piece: Piece; index?: number }) {
       <Link className="product-image" to={`/product/${piece.slug}`} aria-label={`View ${piece.name}`}>
         <img src={piece.image} alt={piece.name} loading={index < 4 ? "eager" : "lazy"} decoding="async" />
         {piece.new && <span className="product-tag">New edit</span>}
-        <span className="product-discover">Discover piece <Arrow /></span>
+        <span className="product-discover">Discover piece </span>
       </Link>
       <div className="product-info">
         <div><p className="product-category">{piece.category}</p><h3><Link to={`/product/${piece.slug}`}>{piece.name}</Link></h3></div>
@@ -155,7 +151,7 @@ function HomePage() {
           <p className="eyebrow">THE ALPHA EDIT</p>
           <h1>The art<br />of the <em>detail.</em></h1>
           <p className="hero-description">Jewellery that brings a little more meaning to every moment.</p>
-          <Link to="/shop" className="button button-gold">Explore the collection <Arrow /></Link>
+          <Link to="/shop" className="button button-gold">Explore the collection </Link>
         </div>
         <span className="hero-index">01 / THE COLLECTION</span>
       </section>
@@ -167,7 +163,7 @@ function HomePage() {
       <section className="categories-section section-shell">
         <div className="section-heading">
           <div><p className="eyebrow">FIND YOUR SIGNATURE</p><h2>Explore the edit<span>.</span></h2></div>
-          <Link to="/shop" className="text-link">View all pieces <Arrow /></Link>
+          <Link to="/shop" className="text-link">View all pieces </Link>
         </div>
         <div className="category-grid">
           {categoryTiles.map((category, index) => (
@@ -175,7 +171,7 @@ function HomePage() {
               <img src={category.image} alt={`${category.name} jewellery collection`} loading="lazy" />
               <span className="category-shade" />
               <span className="category-copy"><small>{category.note}</small><strong>{category.name}</strong></span>
-              <span className="category-arrow"><Arrow diagonal /></span>
+
             </Link>
           ))}
         </div>
@@ -183,7 +179,7 @@ function HomePage() {
       <section className="featured-section section-shell">
         <div className="section-heading">
           <div><p className="eyebrow">PIECES TO KNOW</p><h2>The signature edit<span>.</span></h2></div>
-          <Link to="/shop" className="text-link">Shop the collection <Arrow /></Link>
+          <Link to="/shop" className="text-link">Shop the collection </Link>
         </div>
         <div className="product-grid">{featured.map((piece, index) => <ProductCard key={piece.slug} piece={piece} index={index} />)}</div>
       </section>
@@ -193,15 +189,15 @@ function HomePage() {
           <p className="eyebrow">THE DETAILS MATTER</p>
           <h2>A little<br />more <em>personal.</em></h2>
           <p>Some pieces become part of your everyday. Others mark a moment you never want to forget. Find the one that feels like yours.</p>
-          <Link to="/contact" className="button button-black">Enquire about a piece <Arrow /></Link>
+          <Link to="/contact" className="button button-black">Enquire about a piece </Link>
         </div>
       </section>
       <section className="campaign-band">
         <img src={seasonalBanner} alt="Seasonal Alpha Jewellery campaign" loading="lazy" />
-        <div className="campaign-copy"><p className="eyebrow">A MOMENT WORTH KEEPING</p><h2>For all the<br /><em>moments.</em></h2><Link to="/shop/sets" className="button button-light">Explore jewellery sets <Arrow /></Link></div>
+        <div className="campaign-copy"><p className="eyebrow">A MOMENT WORTH KEEPING</p><h2>For all the<br /><em>moments.</em></h2><Link to="/shop/sets" className="button button-light">Explore jewellery sets </Link></div>
       </section>
       <section className="social-feature section-shell">
-        <div className="social-feature-copy"><p className="eyebrow">FOLLOW THE ALPHA EDIT</p><h2>Stay close<br />to the <em>details.</em></h2><p>Follow Alpha Jewellery for new arrivals, styling inspiration and a closer look at the pieces we love.</p><div className="social-buttons"><a href={INSTAGRAM} target="_blank" rel="noreferrer" className="social-button"><SocialMark type="instagram" /> Instagram <Arrow diagonal /></a><a href={FACEBOOK} target="_blank" rel="noreferrer" className="social-button"><SocialMark type="facebook" /> Facebook <Arrow diagonal /></a></div></div>
+        <div className="social-feature-copy"><p className="eyebrow">FOLLOW THE ALPHA EDIT</p><h2>Stay close<br />to the <em>details.</em></h2><p>Follow Alpha Jewellery for new arrivals, styling inspiration and a closer look at the pieces we love.</p><div className="social-buttons"><a href={INSTAGRAM} target="_blank" rel="noreferrer" className="social-button"><SocialMark type="instagram" /> Instagram </a><a href={FACEBOOK} target="_blank" rel="noreferrer" className="social-button"><SocialMark type="facebook" /> Facebook </a></div></div>
         <div className="social-feature-image"><img src={editorialStillLife} alt="Jewellery arranged on natural stone and linen" loading="lazy" /></div>
       </section>
     </main>
@@ -234,7 +230,7 @@ function ShopPage({ newOnly = false }: { newOnly?: boolean }) {
         </nav>
         <span>Availability and pricing on enquiry</span>
       </div>
-      {shown.length ? <div className="product-grid shop-grid">{shown.map((piece, index) => <ProductCard piece={piece} index={index} key={piece.slug} />)}</div> : <div className="empty-state"><h2>More pieces are on the way.</h2><p>Explore the full collection while this edit is being updated.</p><Link to="/shop" className="text-link">View all jewellery <Arrow /></Link></div>}
+      {shown.length ? <div className="product-grid shop-grid">{shown.map((piece, index) => <ProductCard piece={piece} index={index} key={piece.slug} />)}</div> : <div className="empty-state"><h2>More pieces are on the way.</h2><p>Explore the full collection while this edit is being updated.</p><Link to="/shop" className="text-link">View all jewellery </Link></div>}
       <p className="catalogue-note">The images in this preview are visual collection references. Please contact Alpha Jewellery to confirm current designs, materials, availability and pricing before placing an order.</p>
     </main>
   );
@@ -268,9 +264,9 @@ function ProductPage() {
           <div className="detail-rule" />
           <p className="detail-label">A closer look</p>
           <p className="detail-body">Contact Alpha Jewellery to find out more about this style, confirm current availability and discuss the details before ordering.</p>
-          <button type="button" className="button button-black full-button" onClick={toggleSaved}>{isSaved ? "Remove from enquiry list" : "Add to enquiry list"} <Arrow /></button>
+          <button type="button" className="button button-black full-button" onClick={toggleSaved}>{isSaved ? "Remove from enquiry list" : "Add to enquiry list"} </button>
           {added && <p className="inline-confirmation" role="status">Added to your enquiry list. <button type="button" onClick={() => navigate("/enquiry-list")}>View list</button></p>}
-          <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="button button-outline full-button">Ask about this piece on Instagram <Arrow diagonal /></a>
+          <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="button button-outline full-button">Ask about this piece on Instagram </a>
           <p className="product-disclaimer">Product images are visual references for this website concept. Final product details, materials, pricing and availability should be confirmed directly with Alpha Jewellery.</p>
         </div>
       </div>
@@ -287,8 +283,8 @@ function EnquiryListPage() {
       <div className="shop-hero"><div><p className="eyebrow">YOUR SHORTLIST</p><h1>Enquiry list<span>.</span></h1><p>Keep the pieces you are interested in together, then contact the team to check availability and pricing.</p></div><span className="shop-count">{selected.length} SAVED</span></div>
       {selected.length ? <>
         <div className="enquiry-list">{selected.map((piece) => <article className="enquiry-row" key={piece.slug}><Link to={`/product/${piece.slug}`} className="enquiry-thumb"><img src={piece.image} alt={piece.name} /></Link><div><p className="product-category">{piece.category}</p><h2><Link to={`/product/${piece.slug}`}>{piece.name}</Link></h2><p>Pricing and availability on enquiry</p></div><button className="remove-button" onClick={() => remove(piece.slug)}>Remove</button></article>)}</div>
-        <div className="enquiry-actions"><p>Your shortlist is ready. Send it to Alpha Jewellery to discuss the pieces you're interested in.</p><a className="button button-gold" href={INSTAGRAM} target="_blank" rel="noreferrer">Continue on Instagram <Arrow diagonal /></a><a className="text-link" href={FACEBOOK} target="_blank" rel="noreferrer">Contact on Facebook <Arrow diagonal /></a><button className="copy-button" type="button" onClick={() => navigator.clipboard?.writeText(message)}>Copy enquiry message</button></div>
-      </> : <div className="empty-state"><h2>Your shortlist is empty.</h2><p>Save pieces from the collection to keep them together.</p><Link to="/shop" className="button button-black">Explore the collection <Arrow /></Link></div>}
+        <div className="enquiry-actions"><p>Your shortlist is ready. Send it to Alpha Jewellery to discuss the pieces you're interested in.</p><a className="button button-gold" href={INSTAGRAM} target="_blank" rel="noreferrer">Continue on Instagram </a><a className="text-link" href={FACEBOOK} target="_blank" rel="noreferrer">Contact on Facebook </a><button className="copy-button" type="button" onClick={() => navigator.clipboard?.writeText(message)}>Copy enquiry message</button></div>
+      </> : <div className="empty-state"><h2>Your shortlist is empty.</h2><p>Save pieces from the collection to keep them together.</p><Link to="/shop" className="button button-black">Explore the collection </Link></div>}
     </main>
   );
 }
@@ -301,7 +297,7 @@ function AboutPage() {
         <div className="about-image"><img src={editorialSilver} alt="Editorial portrait featuring sculptural jewellery" /></div>
       </section>
       <section className="about-statement section-shell"><span className="intro-mark">A</span><div><p className="eyebrow">THE ALPHA POINT OF VIEW</p><h2>Find meaning<br />in the <em>details.</em></h2></div><p>Explore the collection, save the pieces that catch your eye and connect with Alpha Jewellery for more information about designs, availability and pricing.</p></section>
-      <section className="about-banner"><img src={occasionBanner} alt="Alpha Jewellery occasion edit" /><div><p className="eyebrow">A PIECE FOR EVERY STORY</p><h2>Make it<br /><em>personal.</em></h2><Link to="/contact" className="button button-gold">Connect with us <Arrow /></Link></div></section>
+      <section className="about-banner"><img src={occasionBanner} alt="Alpha Jewellery occasion edit" /><div><p className="eyebrow">A PIECE FOR EVERY STORY</p><h2>Make it<br /><em>personal.</em></h2><Link to="/contact" className="button button-gold">Connect with us </Link></div></section>
     </main>
   );
 }
@@ -313,8 +309,8 @@ function ContactPage() {
       <div className="contact-layout">
         <div className="contact-editorial"><img src={editorialStillLife} alt="Jewellery styled on natural stone" /><p className="eyebrow">ALPHA JEWELLERY · BORROWDALE, HARARE</p><h2>Something caught<br />your <em>eye?</em></h2></div>
         <div className="contact-options">
-          <a className="contact-option" href={INSTAGRAM} target="_blank" rel="noreferrer"><span className="contact-option-icon"><SocialMark type="instagram" /></span><span><small>FOLLOW AND MESSAGE</small><strong>Instagram</strong><em>@alphajewelleryzim</em></span><Arrow diagonal /></a>
-          <a className="contact-option" href={FACEBOOK} target="_blank" rel="noreferrer"><span className="contact-option-icon"><SocialMark type="facebook" /></span><span><small>CONNECT WITH US</small><strong>Facebook</strong><em>Alpha Jewellery</em></span><Arrow diagonal /></a>
+          <a className="contact-option" href={INSTAGRAM} target="_blank" rel="noreferrer"><span className="contact-option-icon"><SocialMark type="instagram" /></span><span><small>FOLLOW AND MESSAGE</small><strong>Instagram</strong><em>@alphajewelleryzim</em></span></a>
+          <a className="contact-option" href={FACEBOOK} target="_blank" rel="noreferrer"><span className="contact-option-icon"><SocialMark type="facebook" /></span><span><small>CONNECT WITH US</small><strong>Facebook</strong><em>Alpha Jewellery</em></span></a>
           <div className="contact-note"><p className="eyebrow">IN STORE</p><p>Visit Alpha Jewellery in Borrowdale, Harare. For specific branch details and current opening hours, please check the latest information on our social profiles.</p></div>
         </div>
       </div>
@@ -323,7 +319,7 @@ function ContactPage() {
 }
 
 function NotFoundPage() {
-  return <main className="not-found"><p className="eyebrow">ALPHA JEWELLERY</p><h1>That page isn't here<span>.</span></h1><Link to="/shop" className="button button-black">Return to the collection <Arrow /></Link></main>;
+  return <main className="not-found"><p className="eyebrow">ALPHA JEWELLERY</p><h1>That page isn't here<span>.</span></h1><Link to="/shop" className="button button-black">Return to the collection </Link></main>;
 }
 
 function Footer() {
@@ -333,7 +329,7 @@ function Footer() {
         <div className="footer-brand"><Link to="/"><img src={alphaLogo} alt="Alpha Jewellery" /></Link><p>Considered pieces.<br />Lasting impressions.</p><div className="footer-social"><a href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label="Instagram"><SocialMark type="instagram" /></a><a href={FACEBOOK} target="_blank" rel="noreferrer" aria-label="Facebook"><SocialMark type="facebook" /></a></div></div>
         <div className="footer-links"><p>Explore</p><Link to="/shop">Shop all</Link><Link to="/shop/earrings">Earrings</Link><Link to="/shop/necklaces">Necklaces</Link><Link to="/shop/rings">Rings</Link><Link to="/shop/bracelets">Bracelets</Link></div>
         <div className="footer-links"><p>Discover</p><Link to="/new-arrivals">New edit</Link><Link to="/about">Our story</Link><Link to="/contact">Contact</Link><Link to="/enquiry-list">Enquiry list</Link></div>
-        <div className="footer-note"><p className="eyebrow">THE ALPHA EDIT</p><h2>Find your<br /><em>everyday piece.</em></h2><Link to="/shop" className="footer-link">Explore jewellery <Arrow /></Link></div>
+        <div className="footer-note"><p className="eyebrow">THE ALPHA EDIT</p><h2>Find your<br /><em>everyday piece.</em></h2><Link to="/shop" className="footer-link">Explore jewellery </Link></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Alpha Jewellery</span><span>Harare, Zimbabwe</span><span>Follow <a href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram</a> and <a href={FACEBOOK} target="_blank" rel="noreferrer">Facebook</a></span></div>
     </footer>
