@@ -66,11 +66,6 @@ function HomePage() {
         </div>
         <span className="hero-index">01 / THE COLLECTION</span>
       </section>
-      <section className="intro-strip">
-        <span className="intro-mark">A</span>
-        <p>Beautifully considered. <strong>Made to be yours.</strong></p>
-        <span className="intro-side">ALPHA JEWELLERY · HARARE</span>
-      </section>
       <section className="categories-section section-shell">
         <div className="section-heading">
           <div><h2>Explore the edit<span>.</span></h2></div>
