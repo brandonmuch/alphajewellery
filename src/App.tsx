@@ -178,7 +178,7 @@ function AboutPage() {
         <div className="about-copy"><h1>Details that<br /><em>stay with you.</em></h1><p>Jewellery is more than the finishing touch. It can hold a memory, mark a milestone or simply make an ordinary day feel like yours.</p></div>
         <div className="about-image"><img src={editorialSilver} alt="Editorial portrait featuring sculptural jewellery" /></div>
       </section>
-      <section className="about-statement section-shell"><span className="intro-mark">A</span><div><h2>Find meaning<br />in the <em>details.</em></h2></div><p>Explore the collection, save the pieces that catch your eye and connect with Alpha Jewellery for more information about designs, availability and pricing.</p></section>
+      <section className="about-statement section-shell"><div><h2>Find meaning<br />in the <em>details.</em></h2></div><p>Explore the collection, save the pieces that catch your eye and connect with Alpha Jewellery for more information about designs, availability and pricing.</p></section>
       <section className="about-banner"><img src={occasionBanner} alt="Alpha Jewellery occasion edit" /><div><h2>Make it<br /><em>personal.</em></h2><Link to="/contact" className="button button-gold">Connect with us </Link></div></section>
     </main>
   );
