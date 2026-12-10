@@ -150,10 +150,21 @@ function ProductPage() {
  </div></main>;
 }
 function BagPage() {
- const {items,change,remove}=useBag(); const lines=items.map(item=>({...item,piece:pieces.find(p=>p.slug===item.slug)})).filter((x):x is BagLine&{piece:Piece}=>Boolean(x.piece)); const count=lines.reduce((s,x)=>s+x.quantity,0);
- return <main id="main-content" className="bag-page section-shell"><div className="shop-hero"><div><h1>Your bag<span>.</span></h1><p>Review your selected pieces before continuing.</p></div><span className="shop-count">{count} ITEMS</span></div>
- {lines.length===0?<div className="empty-state"><h2>Your bag is waiting.</h2><p>Explore the collection and add a few favourites.</p><Link to="/shop" className="button button-black">Continue shopping</Link></div>:<div className="bag-layout"><div className="bag-lines">{lines.map(({piece,quantity})=><article className="bag-line" key={piece.slug}><Link to={`/product/${piece.slug}`} className="bag-line-image"><img src={piece.image} alt={piece.name} loading="lazy" decoding="async"/></Link><div className="bag-line-copy"><p className="product-category">{piece.category}</p><h2><Link to={`/product/${piece.slug}`}>{piece.name}</Link></h2><p>Demo price · ${piece.price.toLocaleString("en-US")} USD</p><button className="remove-line" type="button" onClick={()=>remove(piece.slug)}>Remove</button></div><div className="quantity-control"><button type="button" onClick={()=>change(piece.slug,quantity-1)} aria-label={`Decrease ${piece.name} quantity`}>−</button><span>{quantity}</span><button type="button" onClick={()=>change(piece.slug,quantity+1)} aria-label={`Increase ${piece.name} quantity`}>+</button></div></article>)}</div><aside className="bag-summary"><h2>Order summary</h2><div><span>Items</span><strong>{count}</strong></div><div><span>Subtotal</span><strong>${lines.reduce((sum,line)=>sum+line.piece.price*line.quantity,0).toLocaleString("en-US",{style:"currency",currency:"USD"})}</strong></div><p>Demo pricing only. Final pricing, stock and delivery options must be confirmed by Alpha Jewellery before payment.</p><Link className="button button-gold" to="/checkout">Continue to checkout</Link><Link className="continue-link" to="/shop">Continue shopping</Link></aside></div>}
- <p className="catalogue-note">Your bag is saved on this device. Prices are illustrative USD demo prices, not confirmed retail quotes. This preview does not collect payment or submit an order.</p></main>;
+ const {items,change,remove}=useBag();
+ const lines=items.map(item=>({...item,piece:pieces.find(p=>p.slug===item.slug)})).filter((x):x is BagLine&{piece:Piece}=>Boolean(x.piece));
+ const subtotal=lines.reduce((sum,item)=>sum+item.piece.price*item.quantity,0);
+ return <main id="main-content" className="bag-page">
+  <div className="bag-intro"><div><h1>Your bag<span>.</span></h1><p>Review the pieces you've selected.</p></div><span className="bag-count">{lines.length} items</span></div>
+  {lines.length===0?<div className="empty-bag"><h2>Your bag is waiting.</h2><p>Explore the collection and add a few favourites.</p><Link className="button button-black" to="/shop">Continue shopping</Link></div>:<div className="bag-layout">
+   <div className="bag-lines">{lines.map(({piece,quantity})=><article className="bag-line" key={piece.slug}>
+    <Link to={`/product/${piece.slug}`} className="bag-line-image"><img src={piece.image} alt={piece.name} loading="lazy" decoding="async"/></Link>
+    <div className="bag-line-copy"><p className="product-category">{piece.category}</p><h2><Link to={`/product/${piece.slug}`}>{piece.name}</Link></h2><p>Demo price · ${piece.price.toLocaleString("en-US")} USD</p><button className="remove-line" type="button" onClick={()=>remove(piece.slug)}>Remove</button></div>
+    <div className="quantity-control"><button type="button" onClick={()=>change(piece.slug,quantity-1)} aria-label={`Decrease ${piece.name} quantity`}>−</button><span>{quantity}</span><button type="button" onClick={()=>change(piece.slug,quantity+1)} aria-label={`Increase ${piece.name} quantity`}>+</button></div>
+   </article>)}</div>
+   <aside className="bag-summary"><h2>Summary</h2><div><span>Subtotal</span><strong>{subtotal.toLocaleString("en-US",{style:"currency",currency:"USD"})}</strong></div><p>Demo pricing only. Final pricing, stock and delivery options would be confirmed with Alpha Jewellery before payment.</p><Link className="button button-gold" to="/checkout">Continue to checkout</Link><Link className="continue-link" to="/shop">Continue shopping</Link></aside>
+  </div>}
+  <p className="bag-demo-note">This is a demonstration shopping bag. No order or payment is being submitted. Prices are illustrative USD demo prices, not confirmed retail quotes.</p>
+ </main>;
 }
 function CheckoutPage() {
  const {items}=useBag(); const count=items.reduce((s,x)=>s+x.quantity,0);
