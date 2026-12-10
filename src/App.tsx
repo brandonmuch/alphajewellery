@@ -213,23 +213,24 @@ function ProductPage() {
   const [added, setAdded] = useState(false);
   const navigate = useNavigate();
   if (!piece) return <NotFoundPage />;
-  const isSaved = saved.some((item) => item.slug === piece.slug);
+  const selectedPiece = piece;
+  const isSaved = saved.some((item) => item.slug === selectedPiece.slug);
 
   function toggleSaved() {
-    if (isSaved) remove(piece.slug);
-    else { add(piece.slug); setAdded(true); }
+    if (isSaved) remove(selectedPiece.slug);
+    else { add(selectedPiece.slug); setAdded(true); }
   }
 
   return (
     <main id="main-content" className="product-page section-shell">
-      <div className="breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/shop">Shop</Link><span>/</span><span>{piece.name}</span></div>
+      <div className="breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/shop">Shop</Link><span>/</span><span>{selectedPiece.name}</span></div>
       <div className="product-detail">
-        <div className="product-detail-image"><img src={piece.image} alt={piece.name} /></div>
+        <div className="product-detail-image"><img src={selectedPiece.image} alt={selectedPiece.name} /></div>
         <div className="product-detail-copy">
-          <p className="eyebrow">{piece.category.toUpperCase()} / THE ALPHA EDIT</p>
-          <h1>{piece.name}<span>.</span></h1>
+          <p className="eyebrow">{selectedPiece.category.toUpperCase()} / THE ALPHA EDIT</p>
+          <h1>{selectedPiece.name}<span>.</span></h1>
           <p className="detail-price">Price and availability on enquiry</p>
-          <p className="detail-description">{piece.description}</p>
+          <p className="detail-description">{selectedPiece.description}</p>
           <div className="detail-rule" />
           <p className="detail-label">A closer look</p>
           <p className="detail-body">Contact Alpha Jewellery to find out more about this style, confirm current availability and discuss the details before ordering.</p>
