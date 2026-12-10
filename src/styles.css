@@ -446,3 +446,16 @@ h1, h2, h3, .hero-copy h1, .section-heading h2, .shop-hero h1,
   .search-backdrop { padding: 8vh 14px 14px; }
   .search-panel { padding: 22px; }
 }
+
+
+/* Keep all copy monochrome; reserve gold for interface details and graphic accents. */
+.eyebrow,
+.topbar-message,
+.product-price,
+.detail-price,
+.contact-option small,
+.footer-bottom a {
+  color: inherit !important;
+}
+.footer-links a:hover { color: #fff; }
+.product-card { animation: none; }
