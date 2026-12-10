@@ -74,12 +74,10 @@ function Header() {
       <header className="site-header">
         <Link to="/" className="brand" aria-label="Alpha Jewellery home"><img src={alphaLogo} alt="Alpha Jewellery" /></Link>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
-          <NavLink to="/shop" end>Shop all</NavLink>
-          <NavLink to="/shop/earrings">Earrings</NavLink>
-          <NavLink to="/shop/necklaces">Necklaces</NavLink>
-          <NavLink to="/shop/rings">Rings</NavLink>
-          <NavLink to="/shop/bracelets">Bracelets</NavLink>
+          <NavLink to="/shop" end>Shop</NavLink>
+          <NavLink to="/new-arrivals">New in</NavLink>
           <NavLink to="/about">Our story</NavLink>
+          <NavLink to="/contact">Contact</NavLink>
           <div className="mobile-social"><a href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram</a><a href={FACEBOOK} target="_blank" rel="noreferrer">Facebook</a></div>
         </nav>
         <div className="header-actions">
@@ -276,13 +274,13 @@ function AboutPage() {
 function ContactPage() {
   return (
     <main id="main-content" className="contact-page section-shell">
-      <div className="shop-hero"><div><p className="eyebrow">WE'D LOVE TO HEAR FROM YOU</p><h1>Let's connect<span>.</span></h1><p>For product enquiries, availability, pricing and custom requests, connect with Alpha Jewellery through our social channels.</p></div></div>
+      <div className="shop-hero"><div><p className="eyebrow">WE'D LOVE TO HEAR FROM YOU</p><h1>Let's connect<span>.</span></h1><p>For product enquiries, availability and pricing, connect with Alpha Jewellery through our social channels.</p></div></div>
       <div className="contact-layout">
-        <div className="contact-editorial"><img src={editorialStillLife} alt="Jewellery styled on natural stone" /><p className="eyebrow">ALPHA JEWELLERY · HARARE, ZIMBABWE</p><h2>Something caught<br />your <em>eye?</em></h2></div>
+        <div className="contact-editorial"><img src={editorialStillLife} alt="Jewellery styled on natural stone" /><p className="eyebrow">ALPHA JEWELLERY · BORROWDALE, HARARE</p><h2>Something caught<br />your <em>eye?</em></h2></div>
         <div className="contact-options">
           <a className="contact-option" href={INSTAGRAM} target="_blank" rel="noreferrer"><span className="contact-option-icon"><SocialMark type="instagram" /></span><span><small>FOLLOW AND MESSAGE</small><strong>Instagram</strong><em>@alphajewelleryzim</em></span><Arrow diagonal /></a>
           <a className="contact-option" href={FACEBOOK} target="_blank" rel="noreferrer"><span className="contact-option-icon"><SocialMark type="facebook" /></span><span><small>CONNECT WITH US</small><strong>Facebook</strong><em>Alpha Jewellery</em></span><Arrow diagonal /></a>
-          <div className="contact-note"><p className="eyebrow">IN STORE</p><p>Visit Alpha Jewellery in Harare. For branch details and current opening hours, please check the latest information on our social profiles.</p></div>
+          <div className="contact-note"><p className="eyebrow">IN STORE</p><p>Visit Alpha Jewellery in Borrowdale, Harare. For specific branch details and current opening hours, please check the latest information on our social profiles.</p></div>
         </div>
       </div>
     </main>
