@@ -211,7 +211,6 @@ function Footer() {
         <div className="footer-brand"><Link to="/"><img src={alphaLogo} alt="Alpha Jewellery" /></Link><p>Considered pieces.<br />Lasting impressions.</p><div className="footer-social"><a href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label="Instagram"><SocialMark type="instagram" /></a><a href={FACEBOOK} target="_blank" rel="noreferrer" aria-label="Facebook"><SocialMark type="facebook" /></a></div></div>
         <div className="footer-links"><p>Explore</p><Link to="/shop">Shop all</Link><Link to="/shop/earrings">Earrings</Link><Link to="/shop/necklaces">Necklaces</Link><Link to="/shop/rings">Rings</Link><Link to="/shop/bracelets">Bracelets</Link></div>
         <div className="footer-links"><p>Discover</p><Link to="/new-arrivals">New edit</Link><Link to="/about">Our story</Link><Link to="/contact">Contact</Link><Link to="/bag">Shopping bag</Link></div>
-        <div className="footer-note"><h2>Find your<br /><em>everyday piece.</em></h2><Link to="/shop" className="footer-link">Explore jewellery </Link></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Alpha Jewellery</span><span>Harare, Zimbabwe</span><span>Follow <a href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram</a> and <a href={FACEBOOK} target="_blank" rel="noreferrer">Facebook</a></span></div>
     </footer>
